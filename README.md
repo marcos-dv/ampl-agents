@@ -48,13 +48,21 @@ The skill ↔ agent split is a packaging hint, not a hard law — move a file ei
 
 **Smoke check:** ask to install amplpy, build a unit-commitment model, debug an infeasible solve, or tune Gurobi options — the matching skill or agent should load, and it should consult `references/references.md` before inventing options.
 
-## Skills (on demand)
+## Agents & Skills
 
-See [skills/README.md](skills/README.md) for the full table (`ampl-installer`, `ampl-modeler`, `ampl-tuner`, `ampl-python`, `ampl-energy`, `ampl-supply-chain`) and the frontmatter convention — it differs from the agent convention below in a way that matters (single-line `description`, not a YAML block scalar).
+| Name | Type | Description |
+|------|------|-------------|
+| [ampl-installer](skills/ampl-installer/SKILL.md) | skill | Install amplpy, AMPL modules (solvers), and license activation |
+| [ampl-modeler](skills/ampl-modeler/SKILL.md) | skill | Model LP, MIP, MINLP, NLP, CP, and quadratic problems in AMPL |
+| [ampl-tuner](skills/ampl-tuner/SKILL.md) | skill | Configure AMPL/MP solver options (gaps, time limits, IIS, algorithms) |
+| [ampl-python](skills/ampl-python/SKILL.md) | skill | amplpy / Python integration — scripts, notebooks, data pipelines |
+| [ampl-energy](skills/ampl-energy/SKILL.md) | skill | Electric power and energy systems (UC, OPF, BESS, markets) |
+| [ampl-supply-chain](skills/ampl-supply-chain/SKILL.md) | skill | Supply chain MIPs — network design, location, routing, inventory |
+| [ampl-debugger](agents/ampl-debugger.md) | agent | Diagnose infeasibility, unboundedness, IIS, and solve failures |
+| [ampl-explainer](agents/ampl-explainer.md) | agent | Explain models — variable-constraint linkage, logic, complexity |
+| [ampl-supervisor](agents/ampl-supervisor.md) | agent | Review models and amplpy workflows for smells and best practices |
 
-## Agents (delegated, read-only)
-
-See [agents/README.md](agents/README.md) for the full table (`ampl-debugger`, `ampl-explainer`, `ampl-supervisor`).
+Skills load on demand when their description matches. Agents are delegated to a separate (read-only) context and return a report. Skill frontmatter uses a single-line `description`; agent frontmatter uses a YAML block scalar.
 
 ## Rules (always-on)
 

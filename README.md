@@ -1,4 +1,4 @@
-# AMPL Experts
+# AMPL experts support with Agentic AI
 
 On demand expert knowledge for modeling, solver tuning, debugging, explainability, installation for Mathematical Optimization with AMPL. This repository includes Skills, Agents, and Rules for agentic tools like Claude Code, Codex, Cursor...
 

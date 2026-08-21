@@ -43,11 +43,9 @@ python -m pip index versions amplpy-copt          # Existence + versions, no ins
 
 Verify before promising any solver, especially one absent from the table (a package may have been added since): the project page `https://pypi.org/project/amplpy-<solver>/` 404s if none exists; [the ampls Python index](https://ampls.ampl.com/en/latest/python/index.html) shows which packages the docs cover; [the changelog](https://ampls.ampl.com/en/latest/cpp/changes.html) shows what changed per version.
 
-*Snapshot while writing this skill (2026-08-21): the four above existed at `0.2.4`; `amplpy-highs`, `-scip`, `-cbc`, `-mosek`, `-gcg`, and a bare `ampls` did not. Re-check rather than repeating it.*
-
 **Facts to state, not guess:**
 
-- Callbacks need a **commercial solver license**. At that snapshot no open-source solver (HiGHS, CBC, SCIP, GCG) had an ampls package. Re-check before telling a user their solver is unsupported; point them at [AMPL CE](https://ampl.com/ce) for trials.
+- Callbacks need a **commercial solver license**: ampls packages exist only for commercial solvers, so an open-source solver (HiGHS, CBC, SCIP, GCG) has no ampls package to install. Confirm on PyPI before telling a user their solver is unsupported; point them at [AMPL CE](https://ampl.com/ce) for trials.
 - `pip install ampls` is **not** a thing. `ampls` is the *alias* convention in the official examples; the symbols come from whichever `amplpy_<solver>` package you imported.
 - Only `amplpy_gurobi` and `amplpy_cplex` have published reference pages. Xpress and COPT ship packages and appear in the examples, but treat their **solver-specific** (non-generic) methods as unverified unless you can `dir()` the module.
 
@@ -73,7 +71,7 @@ finally:
 
 - `ampl.to_ampls(driver, options=None)`: `options` is a list of AMPL driver options, e.g. `["outlev=1", "mip:return_gap=7"]`.
 - `ampl.import_ampls_solution(model, number=None, import_entities=False, keep_files=False)`: `import_entities=True` brings ampls-added constraints back into the amplpy model; `keep_files=True` keeps the `.nl`/`.row`/`.col` files for debugging name mapping.
-- **Legacy names are gone, not deprecated.** Verified on amplpy `0.16.0` + amplpy_gurobi `0.2.2`: `amplpy.AMPL` has `to_ampls` and `import_ampls_solution` but **no** `exportGurobiModel`, `export_gurobi_model`, or `import_solution` (renamed in ampls 0.2.3). Scripts using those need updating before anything runs.
+- **Legacy names are gone, not deprecated.** On a current stack `amplpy.AMPL` carries `to_ampls` and `import_ampls_solution`, while `exportGurobiModel`, `export_gurobi_model`, and `import_solution` are absent: they were renamed, and older tutorials still show them. A script using those needs updating before anything runs; confirm with `hasattr(AMPL, "to_ampls")` rather than guessing from the docs.
 
 ### Verified solve, ampls edition
 
@@ -85,7 +83,7 @@ To carry the gap into AMPL after an interrupted solve, call `model.set_option("m
 
 ## API surface
 
-Confirmed against the published reference **and** `dir()` on an installed `amplpy_gurobi 0.2.2`. Where they disagree, the installed module wins.
+Confirmed against the published reference **and** against `dir()` on an installed package. Where the two disagree, the installed module wins.
 
 ### `ampls.AMPLModel`: the solver-level model
 
@@ -100,7 +98,7 @@ Confirmed against the published reference **and** `dir()` on an installed `amplp
 | `get_num_vars()` / `get_num_cons()` | Sizes |
 | `set_option(name, value)`, `get_int_option`, `get_double_option`, `get_string_option`, `get_options()` | AMPL **driver** options (names from `dev.ampl.com/solvers/<solver>/options.html`) |
 | `set_ampl_parameter`, `get_ampl_int_parameter`, `get_ampl_double_parameter` | Portable parameter aliases |
-| `add_constraint(vars, coeffs, direction, rhs, name="")` | Add a row outside a callback (0.2.0+); takes names or column indices |
+| `add_constraint(vars, coeffs, direction, rhs, name="")` | Add a row outside a callback; takes names or column indices |
 | `add_variable(...)` | Add a column; the column-generation counterpart |
 | `record(entity)` / `get_recorded_entities(export_to_ampl=True)` | Track ampls-added rows/columns so AMPL can be told |
 | `write_sol(path)`, `get_file_name()`, `print_model_vars(only_non_zero)`, `refresh()`, `error(code)`, `get_dual_vector()` | Output and diagnostics |
@@ -271,8 +269,8 @@ anything:
   - python/ref/ampls.html: AMPLModel / GenericCallback methods.
     python/ref/amplpy_gurobi.html or amplpy_cplex.html: solver-native methods.
   - cpp/reference.html: enum definitions.
-    cpp/changes.html: renames vs the user's version (0.2.3 renamed
-    import_solution -> import_ampls_solution; 0.2.0 added add_constraint).
+    cpp/changes.html: renames and additions vs the installed version, when
+    a documented name is missing or behaves differently.
   - pypi.org/project/amplpy-<solver>/ or `pip index versions amplpy-<solver>`:
     before claiming a package exists, a solver is unsupported, or a version.
   - dev.ampl.com/solvers/<solver>/options.html: before suggesting any option
@@ -283,10 +281,10 @@ anything:
 
 IF you do NOT have internet access:
 
-  Use the API tables here (verified against ampls.ampl.com, PyPI, and dir() on
-  amplpy_gurobi 0.2.2). Mark anything outside them "unverified online". Never
-  quote a version from this file; call it a snapshot and give the user the
-  command to check.
+  Use the API tables here (verified against ampls.ampl.com, PyPI, and dir()
+  on an installed package). Mark anything outside them "unverified online".
+  Never state a package version from memory; give the user the command that
+  prints it.
 ```
 
 ---

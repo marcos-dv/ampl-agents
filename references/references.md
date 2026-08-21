@@ -124,12 +124,12 @@ Python-only, commercial-solver-only layer that exposes the solver-level model fo
 | **C++ reference (exhaustive enums)** | https://ampls.ampl.com/en/latest/cpp/reference.html | `Where::CBWhere`, `Value::CBValue`, `Status`, `enableLazyConstraints` |
 | Usage (generic / solver-specific / native) | https://ampls.ampl.com/en/latest/general/usage.html | Choosing the portability level |
 | Structure & architecture | https://ampls.ampl.com/en/latest/general/structure.html | `SolverDriver`, `AMPLModel`, `BaseCallback` tiers |
-| Changelog | https://ampls.ampl.com/en/latest/cpp/changes.html | Renames per version (0.2.3 `import_ampls_solution`, 0.2.0 `add_constraint`) |
+| Changelog | https://ampls.ampl.com/en/latest/cpp/changes.html | Renames and additions per version |
 | C++ examples | https://ampls.ampl.com/en/latest/cpp/examples.html | Information callback, C++ equivalents |
 | `amplpy.AMPL.to_ampls` | https://amplpy.ampl.com/en/latest/classes/ampl.html#amplpy.AMPL.to_ampls | `to_ampls(driver, options=None)` |
 | `amplpy.AMPL.import_ampls_solution` | https://amplpy.ampl.com/en/latest/classes/ampl.html#amplpy.AMPL.import_ampls_solution | `(model, number, import_entities, keep_files)` |
 
-**PyPI packages (check live, do not quote):** one project page per solver at `https://pypi.org/project/amplpy-<solver>/` (404 = no such package), or `python -m pip index versions amplpy-<solver>`. Snapshot on 2026-08-21: `amplpy-gurobi`, `amplpy-cplex`, `amplpy-xpress`, `amplpy-copt` at `0.2.4`; nothing for HiGHS, CBC, SCIP, GCG. When the package is installed, `dir()` on the module is more current than any doc page: the published Python reference omits enum members that the bindings carry.
+**PyPI packages (check live, never quote a version):** one project page per solver at `https://pypi.org/project/amplpy-<solver>/` (404 = no such package), or `python -m pip index versions amplpy-<solver>`. Packages exist for the commercial solvers Gurobi, CPLEX, Xpress, and COPT; there is none for HiGHS, CBC, SCIP, or GCG. When a package is installed, `dir()` on the module is more current than any doc page: the published Python reference omits enum members that the bindings carry.
 
 ### Colab notebooks using ampls
 

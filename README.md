@@ -37,7 +37,7 @@ If that folder already exists, clone elsewhere and copy (or symlink) `skills/`, 
 
 That is enough. The repo root maps onto the tool folder, so:
 
-- [`skills/`](skills/) — on-demand playbooks (`ampl-installer`, `ampl-modeler`, `ampl-tuner`, `ampl-python`, `ampl-energy`, `ampl-supply-chain`)
+- [`skills/`](skills/) — on-demand playbooks (`ampl-installer`, `ampl-modeler`, `ampl-tuner`, `ampl-python`, `ampl-callbacks`, `ampl-energy`, `ampl-supply-chain`)
 - [`agents/`](agents/) — delegated specialists (`ampl-debugger`, `ampl-explainer`, `ampl-supervisor`)
 - [`rules/`](rules/) — always-on constraints (verified solve, model structure, verified URLs, session hygiene, routing)
 - [`references/references.md`](references/references.md) — URL library the agent should open and fetch from before inventing AMPL syntax or solver options
@@ -56,6 +56,7 @@ The skill ↔ agent split is a packaging hint, not a hard law — move a file ei
 | [ampl-modeler](skills/ampl-modeler/SKILL.md) | skill | Model LP, MIP, MINLP, NLP, CP, and quadratic problems in AMPL |
 | [ampl-tuner](skills/ampl-tuner/SKILL.md) | skill | Configure AMPL/MP solver options (gaps, time limits, IIS, algorithms) |
 | [ampl-python](skills/ampl-python/SKILL.md) | skill | amplpy / Python integration — scripts, notebooks, data pipelines |
+| [ampl-callbacks](skills/ampl-callbacks/SKILL.md) | skill | Solver callbacks with ampls: lazy constraints, user cuts, Benders, custom stopping |
 | [ampl-energy](skills/ampl-energy/SKILL.md) | skill | Electric power and energy systems (UC, OPF, BESS, markets) |
 | [ampl-supply-chain](skills/ampl-supply-chain/SKILL.md) | skill | Supply chain MIPs — network design, location, routing, inventory |
 | [ampl-debugger](agents/ampl-debugger.md) | agent | Diagnose infeasibility, unboundedness, IIS, and solve failures |
@@ -80,7 +81,7 @@ Skills and Agents (in the Claude/Cursor sense of on-demand-loaded vs. delegated-
 
 ## Verified references
 
-**Canonical library:** [references/references.md](references/references.md) — every URL cited anywhere in this repo is listed there (install, IDE, MP guide, solvers, Colab notebooks, MO-Book, complete alphabetical index §9). Add new links to that file when updating a skill, agent, or rule.
+**Canonical library:** [references/references.md](references/references.md) — every URL cited anywhere in this repo is listed there (install, IDE, MP guide, solvers, Colab notebooks, MO-Book, complete alphabetical index §10). Add new links to that file when updating a skill, agent, or rule.
 
 ## About this project
 

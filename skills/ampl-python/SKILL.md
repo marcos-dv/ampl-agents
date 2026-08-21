@@ -488,6 +488,7 @@ Deliver:
 | Need | Delegate to |
 |------|-------------|
 | Install amplpy / license / modules | **ampl-installer** |
+| Solver callbacks, lazy constraints, cuts into the live solver matrix (ampls) | **ampl-callbacks** |
 | Solver option tuning | **ampl-tuner** |
 | New constraints / real-world logic | **ampl-modeler** |
 | IIS diagnosis | **ampl-debugger** |

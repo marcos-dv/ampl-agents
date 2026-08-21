@@ -635,6 +635,7 @@ Provide a **minimal option string**, explain each knob, note license/module requ
 | Implement options in codebase | **ampl-python** |
 | IIS root cause / conflict analysis | **ampl-debugger** |
 | Reformulation, new constraints | **ampl-modeler** / domain skills |
+| Termination criterion no option can express (stalled improvement, external signal), lazy constraints, user cuts | **ampl-callbacks** |
 | Pre-deploy option hygiene audit | **ampl-supervisor** |
 | Explain what an option does in plain language | **ampl-explainer** |
 | Still unclear which skill/agent fits | See [`rules/ampl-routing-disambiguation.md`](../../rules/ampl-routing-disambiguation.md) |

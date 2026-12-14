@@ -8,7 +8,7 @@ description: >-
 
 # amplpy session hygiene
 
-Use one `AMPL()` instance per worker process — not per request thread, and never shared across threads. Always release it (`ampl.close()` in a `try`/`finally` block or shutdown hook), especially in services and workers. Never commit a license UUID to git or a shared notebook; read it from an environment variable or a secret manager.
+Use one `AMPL()` instance per worker process — not per request thread, and never shared across threads. In services and workers, release it with `ampl.close()` on shutdown. Never commit a license UUID to git or a shared notebook; read it from an environment variable or a secret manager.
 
 **Why:** these are the amplpy failure modes that surface in production rather than in prototyping — avoid thread-unsafe sessions and leaked commercial license credentials.
 
